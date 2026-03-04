@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Character Sheet</title>
+
+<style>
+body{
+    margin:0;
+    background:#0f0718;
+    font-family:Georgia, serif;
+    color:white;
+}
+
+.container{
+    width:1100px;
+    margin:auto;
+    padding:40px 0;
+}
+
+h1{
+    text-align:center;
+    font-size:55px;
+    letter-spacing:5px;
+    color:#a00000;
+    border-bottom:3px solid #a00000;
+    display:inline-block;
+    margin-bottom:40px;
+}
+
+.section{
+    border:2px solid #a00000;
+    padding:30px;
+    margin-bottom:50px;
+    border-radius:20px;
+    background:#190d2a;
+}
+
+.flex{display:flex;gap:30px;}
+
+.image-box{
+    width:250px;height:250px;
+    background:#555;
+    border:2px solid #a00000;
+    border-radius:15px;
+    display:flex;align-items:center;justify-content:center;
+    cursor:pointer;overflow:hidden;
+}
+
+.image-box img,.gallery-box img{
+    width:100%;height:100%;object-fit:cover;
+}
+
+.info-grid{
+    flex:1;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+}
+
+input,textarea{
+    background:#140a22;
+    border:2px solid #a00000;
+    padding:8px;
+    color:white;
+    border-radius:8px;
+    width:100%;
+}
+
+textarea{resize:none;}
+
+.columns{display:flex;gap:30px;margin-top:30px;}
+
+.box{
+    flex:1;
+    border:2px solid #a00000;
+    padding:20px;
+    border-radius:15px;
+    background:#140a22;
+}
+
+.box h3{text-align:center;margin-bottom:15px;}
+
+.small-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+    margin-top:30px;
+}
+
+/* PERSONALITY */
+
+.personality-title{
+    text-align:center;
+    font-size:60px;
+    letter-spacing:6px;
+    margin-bottom:30px;
+    border-bottom:3px solid #a00000;
+    display:inline-block;
+}
+
+.big-box{
+    height:200px;
+    border:2px solid #a00000;
+    border-radius:20px;
+    margin-bottom:30px;
+    padding:15px;
+    background:#2a0000;
+}
+
+.bottom-grid{display:flex;gap:30px;}
+
+.small-box{
+    flex:1;height:200px;
+    border:2px solid #a00000;
+    border-radius:20px;
+    padding:15px;
+    background:#2a0000;
+}
+
+/* GOODNESS */
+
+.meter{
+    display:flex;gap:10px;justify-content:center;margin-top:10px;
+}
+
+.meter div{
+    width:40px;height:40px;
+    background:#140a22;
+    border:2px solid #a00000;
+    display:flex;align-items:center;justify-content:center;
+    cursor:pointer;
+}
+
+.meter .active{background:#a00000;}
+
+/* GALLERY */
+
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.gallery-box{
+    height:200px;
+    background:#555;
+    border:2px solid #a00000;
+    border-radius:20px;
+    display:flex;align-items:center;justify-content:center;
+    cursor:pointer;overflow:hidden;
+}
+
+/* SAVE BUTTONS */
+
+.buttons{
+    text-align:center;
+    margin-top:30px;
+}
+
+button{
+    padding:10px 20px;
+    background:#a00000;
+    color:white;
+    border:none;
+    margin:10px;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>BASIC INFO</h1>
+
+<div class="section">
+
+<div class="flex">
+<div class="image-box" onclick="triggerUpload(this)" ondrop="dropImage(event,this)" ondragover="allowDrop(event)">
+Drop / Click
+</div>
+
+<div class="info-grid">
+<input placeholder="Character Name">
+<input placeholder="Nickname">
+<input placeholder="Gender">
+<input placeholder="Sexuality">
+<input placeholder="Age">
+<input placeholder="Date of Birth">
+</div>
+</div>
+
+<div class="columns">
+
+<div class="box">
+<h3>APPEARANCE</h3>
+<input placeholder="Build">
+<input placeholder="Skin Tone">
+<input placeholder="Hair Color">
+<input placeholder="Eye Color">
+<textarea placeholder="Features"></textarea>
+</div>
+
+<div class="box">
+<h3>INTERESTS</h3>
+<input placeholder="Likes">
+<input placeholder="Dislikes">
+<textarea placeholder="Hobbies"></textarea>
+</div>
+
+</div>
+
+<div class="small-grid">
+
+<div class="box">
+<h3>OCCUPATION</h3>
+<textarea></textarea>
+</div>
+
+<div class="box">
+<h3>ROLE IN RP</h3>
+<textarea></textarea>
+</div>
+
+</div>
+
+</div>
+
+<h1>PERSONALITY</h1>
+
+<div class="section">
+
+<div class="big-box" contenteditable="true"></div>
+
+<div class="box">
+<h3>SOCIAL / ANTI-SOCIAL</h3>
+<input placeholder="Social Level">
+<input placeholder="Anti-Social Level">
+</div>
+
+<div class="box">
+<h3>GOODNESS METER</h3>
+<div class="meter">
+<div onclick="setMeter(this)">1</div>
+<div onclick="setMeter(this)">2</div>
+<div onclick="setMeter(this)">3</div>
+<div onclick="setMeter(this)">4</div>
+<div onclick="setMeter(this)">5</div>
+</div>
+</div>
+
+<div class="bottom-grid">
+<div class="small-box" contenteditable="true">SEXUAL PREFERENCE</div>
+<div class="small-box" contenteditable="true">PSYCHE</div>
+</div>
+
+</div>
+
+<h1>GALLERY</h1>
+
+<div class="section">
+<div class="gallery">
+<div class="gallery-box" onclick="triggerUpload(this)" ondrop="dropImage(event,this)" ondragover="allowDrop(event)"></div>
+<div class="gallery-box" onclick="triggerUpload(this)" ondrop="dropImage(event,this)" ondragover="allowDrop(event)"></div>
+<div class="gallery-box" onclick="triggerUpload(this)" ondrop="dropImage(event,this)" ondragover="allowDrop(event)"></div>
+<div class="gallery-box" onclick="triggerUpload(this)" ondrop="dropImage(event,this)" ondragover="allowDrop(event)"></div>
+<div class="gallery-box" onclick="triggerUpload(this)" ondrop="dropImage(event,this)" ondragover="allowDrop(event)"></div>
+<div class="gallery-box" onclick="triggerUpload(this)" ondrop="dropImage(event,this)" ondragover="allowDrop(event)"></div>
+</div>
+
+<div class="buttons">
+<button onclick="saveData()">Save</button>
+<button onclick="downloadPDF()">Download PDF</button>
+</div>
+
+</div>
+
+</div>
+
+<input type="file" id="fileInput" hidden accept="image/*">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+<script>
+
+function triggerUpload(box){
+const input=document.getElementById('fileInput');
+input.onchange=()=>loadImage(input.files[0],box);
+input.click();
+}
+
+function loadImage(file,box){
+const reader=new FileReader();
+reader.onload=e=>{box.innerHTML=`<img src="${e.target.result}">`;};
+reader.readAsDataURL(file);
+}
+
+function allowDrop(e){e.preventDefault();}
+function dropImage(e,box){
+e.preventDefault();
+const file=e.dataTransfer.files[0];
+if(file && file.type.startsWith('image/')) loadImage(file,box);
+}
+
+function setMeter(el){
+document.querySelectorAll('.meter div').forEach(d=>d.classList.remove('active'));
+el.classList.add('active');
+}
+
+function saveData(){
+localStorage.setItem("characterSheet",document.body.innerHTML);
+alert("Saved Locally 💀");
+}
+
+function downloadPDF(){
+html2pdf().from(document.body).save("character-sheet.pdf");
+}
+
+</script>
+</body>
+</html>
